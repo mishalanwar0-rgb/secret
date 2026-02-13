@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Fidhu 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(to top right, #ff6a88, #ff99ac);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        transition: background 1s ease;
+    }
+
+    h1 {
+        color: white;
+        font-size: 3em;
+        text-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+    }
+
+    .subtitle {
+        color: white;
+        font-size: 1.3em;
+        margin-top: -10px;
+    }
+
+    .buttons {
+        position: relative;
+        margin-top: 60px;
+        width: 500px;
+        height: 250px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        position: absolute;
+    }
+
+    #yesBtn {
+        background-color: #ff2e63;
+        color: white;
+        left: 200px;
+        top: 110px;
+        box-shadow: 0 5px 20px rgba(255, 46, 99, 0.6);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noGroup {
+        position: absolute;
+        left: 350px;
+        top: 110px;
+        text-align: center;
+        width: 150px;
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff2e63;
+        width: 100%;
+    }
+
+    .no-text {
+        margin-top: 10px;
+        font-size: 14px;
+        color: white;
+        font-weight: bold;
+    }
+
+    .message {
+        font-size: 2em;
+        color: white;
+        margin-top: 20px;
+        display: none;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 30px;
+        pointer-events: none;
+        animation: explode 2s ease-out forwards;
+    }
+
+    @keyframes explode {
+        0% { transform: scale(0.5); opacity: 1; }
+        100% { transform: translate(var(--x), var(--y)) scale(1.5); opacity: 0; }
+    }
+
+    iframe {
+        display: none;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- Ordinary - Alex Warren -->
+<iframe 
+src="https://www.youtube.com/embed/9K7rmxjk5RQ?autoplay=1&loop=1&playlist=9K7rmxjk5RQ"
+allow="autoplay">
+</iframe>
+
+<h1>Fidhu 💖</h1>
+<div class="subtitle">Will you be my forever Valentine?</div>
+
+<div class="buttons" id="buttonArea">
+    <button id="yesBtn">Yes, Always 💍</button>
+
+    <div id="noGroup">
+        <button id="noBtn">No 💔</button>
+        <div class="no-text">Try me if you wanna see if it works 😉</div>
+    </div>
+</div>
+
+<div class="message" id="loveMessage">
+    I knew it, my Fidhu 😌❤️<br>
+    You are my whole life, my peace, my forever.<br>
+    From your Mikkal<br>
+    im really exicted to meet you on April💍✨<br>
+</div>
+
+<script>
+    const noGroup = document.getElementById("noGroup");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("loveMessage");
+    const buttonArea = document.getElementById("buttonArea");
+
+    noBtn.addEventListener("mouseover", function() {
+
+        const minDistance = 120;  // minimum distance from YES
+        const maxDistance = 220;  // maximum range
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * (maxDistance - minDistance) + minDistance;
+
+        let newLeft = yesBtn.offsetLeft + Math.cos(angle) * distance;
+        let newTop = yesBtn.offsetTop + Math.sin(angle) * distance;
+
+        const maxX = buttonArea.clientWidth - noGroup.offsetWidth;
+        const maxY = buttonArea.clientHeight - noGroup.offsetHeight;
+
+        newLeft = Math.max(0, Math.min(newLeft, maxX));
+        newTop = Math.max(0, Math.min(newTop, maxY));
+
+        noGroup.style.left = newLeft + "px";
+        noGroup.style.top = newTop + "px";
+    });
+
+    yesBtn.addEventListener("click", function() {
+        message.style.display = "block";
+        explodeHearts();
+        document.body.style.background =
+            "linear-gradient(to top right, #ff2e63, #ff99ac)";
+    });
+
+    function explodeHearts() {
+        for (let i = 0; i < 100; i++) {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+
+            heart.style.left = window.innerWidth / 2 + "px";
+            heart.style.top = window.innerHeight / 2 + "px";
+
+            const x = (Math.random() - 0.5) * 1000 + "px";
+            const y = (Math.random() - 0.5) * 800 + "px";
+
+            heart.style.setProperty('--x', x);
+            heart.style.setProperty('--y', y);
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 2000);
+        }
+    }
+</script>
+
+</body>
+</html>
